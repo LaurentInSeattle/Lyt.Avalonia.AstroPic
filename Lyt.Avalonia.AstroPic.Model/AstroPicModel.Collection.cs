@@ -100,9 +100,9 @@ public sealed partial class AstroPicModel : ModelBase
                 !string.IsNullOrWhiteSpace(pictureMetadata.Url))
             {
                 // Save images 
-                this.fileManager.Save<byte[]>(
+                this.fileManager.SaveBinary<byte[]>(
                     Area.User, Kind.BinaryNoExtension, picture.ImageFilePath, imageBytes);
-                this.fileManager.Save<byte[]>(
+                this.fileManager.SaveBinary<byte[]>(
                     Area.User, Kind.BinaryNoExtension, picture.ThumbnailFilePath, thumbnailBytes);
 
                 // Add metadata 
@@ -427,7 +427,7 @@ public sealed partial class AstroPicModel : ModelBase
                 {
                     if (this.fileManager.Exists(fileId))
                     {
-                        byte[] bytes = this.fileManager.Load<byte[]>(fileId);
+                        byte[] bytes = this.fileManager.LoadBinary<byte[]>(fileId);
                         lock (this.ThumbnailCache)
                         {
                             this.ThumbnailCache.Add(name, bytes);

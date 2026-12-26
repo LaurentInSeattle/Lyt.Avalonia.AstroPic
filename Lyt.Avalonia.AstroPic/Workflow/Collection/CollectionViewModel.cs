@@ -116,7 +116,7 @@ public sealed partial class CollectionViewModel :
                 if (fileManager.Exists(fileId))
                 {
                     // Consider caching some of the images ? 
-                    byte[] imageBytes = fileManager.Load<byte[]>(fileId);
+                    byte[] imageBytes = fileManager.LoadBinary<byte[]>(fileId);
                     if ((imageBytes != null) && (imageBytes.Length > 256))
                     {
                         this.PictureViewModel.Select(pictureMetadata, imageBytes);

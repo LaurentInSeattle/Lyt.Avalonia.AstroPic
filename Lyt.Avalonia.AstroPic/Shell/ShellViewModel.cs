@@ -160,11 +160,11 @@ public sealed partial class ShellViewModel
         var selectableViews = new List<SelectableView<ActivatedView>>();
 
         void Setup<TViewModel, TControl, TToolbarViewModel, TToolbarControl>(
-                ActivatedView activatedView, Control control)
+                ActivatedView activatedView, UserControl control)
             where TViewModel : ViewModel<TControl>
-            where TControl : Control, IView, new()
+            where TControl : UserControl, IView, new()
             where TToolbarViewModel : ViewModel<TToolbarControl>
-            where TToolbarControl : Control, IView, new()
+            where TToolbarControl : UserControl, IView, new()
         {
             var vm = App.GetRequiredService<TViewModel>();
             vm.CreateViewAndBind();

@@ -46,7 +46,7 @@ public sealed partial class AstroPicModel : ModelBase
                     try
                     {
                         // load image from disk
-                        byte[] imageBytes = this.fileManager.Load<byte[]>(
+                        byte[] imageBytes = this.fileManager.LoadBinary<byte[]>(
                             Area.User, Kind.BinaryNoExtension, pictureMetadata.TodayImageFilePath(), subFolder: string.Empty);
                         downloads.Add(new PictureDownload(pictureMetadata, imageBytes));
                         provider.IsLoaded = true;
@@ -95,7 +95,7 @@ public sealed partial class AstroPicModel : ModelBase
                     try
                     {
                         var meta = download.PictureMetadata;
-                        this.fileManager.Save<byte[]>(
+                        this.fileManager.SaveBinary<byte[]>(
                             Area.User, Kind.BinaryNoExtension,
                             meta.TodayImageFilePath(), download.ImageBytes);
 

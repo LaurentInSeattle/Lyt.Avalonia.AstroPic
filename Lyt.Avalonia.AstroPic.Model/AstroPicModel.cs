@@ -47,6 +47,7 @@ public sealed partial class AstroPicModel : ModelBase
         // Empty CTOR required for deserialization 
         this.ShouldAutoSave = false;
     }
+
 #pragma warning restore CS8625 
 #pragma warning restore CS8618
 
@@ -92,12 +93,13 @@ public sealed partial class AstroPicModel : ModelBase
     {
         try
         {
+            var jsonTypeInfo = AppJsonContext.Default.AstroPicModel;
             if (!this.fileManager.Exists(this.modelFileId))
             {
-                this.fileManager.Save(this.modelFileId, AstroPicModel.DefaultData);
+                this.fileManager.Save(this.modelFileId, AstroPicModel.DefaultData, jsonTypeInfo);
             }
 
-            AstroPicModel model = this.fileManager.Load<AstroPicModel>(this.modelFileId);
+            AstroPicModel model = this.fileManager.Load<AstroPicModel>(this.modelFileId, jsonTypeInfo);
 
             // Copy all properties with attribute [JsonRequired]
             base.CopyJSonRequiredProperties<AstroPicModel>(model);
@@ -137,7 +139,8 @@ public sealed partial class AstroPicModel : ModelBase
             //}
 #endif // DEBUG 
 
-            this.fileManager.Save(this.modelFileId, this);
+            var jsonTypeInfo = AppJsonContext.Default.AstroPicModel;
+            this.fileManager.Save(this.modelFileId, this, jsonTypeInfo);
 
 #if DEBUG 
             //try

@@ -230,7 +230,7 @@ public sealed partial class PictureViewModel :
         try
         {
             var fileManager = ApplicationBase.GetRequiredService<FileManagerModel>();
-            fileManager.Save(
+            fileManager.SaveBinary(
                 Area.Desktop, Kind.BinaryNoExtension,
                 this.pictureMetadata.TodayImageFilePath(),
                 this.imageBytes);

@@ -17,7 +17,7 @@ public sealed partial class AstroPicModel : ModelBase
             }
 
             string path = this.fileManager.MakePath(fileId);
-            this.fileManager.Save<byte[]>(fileId, imageBytes);
+            this.fileManager.SaveBinary<byte[]>(fileId, imageBytes);
             this.SetWallpaper(path);
             this.fileManager.Delete(fileId);
             this.SetWallpaperInfo(pictureMetadata);

@@ -16,7 +16,12 @@ internal class Program
 
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+        => AppBuilder
+            .Configure<App>(
+                () => new App(
+                        ImplementationsProvider.WallpaperService(),
+                        ImplementationsProvider.AutoStartService(),
+                        ImplementationsProvider.GraphicsDiagnosticsService()))
             .UsePlatformDetect()
             .WithInterFont()
             .LogToTrace();
