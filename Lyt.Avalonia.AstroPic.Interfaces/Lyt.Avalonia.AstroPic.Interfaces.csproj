@@ -4,6 +4,7 @@
     <TargetFrameworks>net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <IsAotCompatible>true</IsAotCompatible>
     <Platforms>x64</Platforms>
   </PropertyGroup>
 

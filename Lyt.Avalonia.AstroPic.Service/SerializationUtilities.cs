@@ -1,5 +1,4 @@
-﻿using Lyt.Avalonia.AstroPic.Service.EarthView;
-
+﻿
 namespace Lyt.Avalonia.AstroPic.Service;
 
 public static class SerializationUtilities

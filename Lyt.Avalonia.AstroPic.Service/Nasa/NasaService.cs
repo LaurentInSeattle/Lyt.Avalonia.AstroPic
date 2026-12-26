@@ -2,17 +2,6 @@
 
 internal class NasaService
 {
-    // Define the model matching the new WordPress endpoint schema
-    public record ApodEntry(
-        [property: JsonPropertyName("date")] string Date,
-        [property: JsonPropertyName("title")] string Title,
-        [property: JsonPropertyName("media_type")] string MediaType,
-        [property: JsonPropertyName("explanation")] string Explanation,
-        [property: JsonPropertyName("url")] string ArticleUrl,
-        [property: JsonPropertyName("hdurl")] string? HdUrl,
-        [property: JsonPropertyName("copyright")] string? Copyright
-    );
-    
     public static async Task<List<PictureMetadata>> GetPictures()
     {
         // NASA's WordPress endpoint expects a User-Agent header
@@ -22,7 +11,8 @@ internal class NasaService
         // Fetch recent entries (returns a JSON array, newest at index 0)
         // For a specific date, use: "https://nasa.gov"
         const string endpoint = "https://science.nasa.gov/wp-json/wp/v2/apod-basic";
-        var entries = await client.GetFromJsonAsync<List<ApodEntry>>(endpoint);
+        var jsonTypeInfo = AppJsonContext.Default.ListApodEntry;
+        var entries = await client.GetFromJsonAsync<List<ApodEntry>>(endpoint, jsonTypeInfo);
         ApodEntry? today = entries?.FirstOrDefault();
         if (today is null)
         {

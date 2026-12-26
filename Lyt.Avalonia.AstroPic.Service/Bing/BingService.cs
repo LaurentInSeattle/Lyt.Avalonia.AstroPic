@@ -22,7 +22,8 @@ internal class BingService
         response.StatusCode.ThrowIfBad();
         if (!string.IsNullOrWhiteSpace(response.Content))
         {
-            var responseObject = JsonSerializer.Deserialize<BingPictures>(response.Content);
+            var jsonTypeInfo = AppJsonContext.Default.BingPictures; 
+            var responseObject = JsonSerializer.Deserialize<BingPictures>(response.Content, jsonTypeInfo);
             if (responseObject is BingPictures bingPictures)
             {
                 var list = new List<PictureMetadata>(8);

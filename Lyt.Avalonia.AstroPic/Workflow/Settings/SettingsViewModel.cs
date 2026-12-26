@@ -28,8 +28,6 @@ public sealed partial class SettingsViewModel : ViewModel<SettingsView>, IRecipi
     [ObservableProperty]
     public partial decimal? WallpaperRotationMinutes { get; set; }
 
-    private bool isPopulating;
-
     public SettingsViewModel(AstroPicModel astroPicModel)
     {
         this.astroPicModel = astroPicModel;
@@ -65,33 +63,28 @@ public sealed partial class SettingsViewModel : ViewModel<SettingsView>, IRecipi
 
     private void Populate()
     {
-        this.isPopulating = true;
+        lock (this.SelectProviders)
         {
-            lock (this.SelectProviders)
+            var modelProviders = this.astroPicModel.Providers;
+            List<SelectProviderViewModel> providers = new(modelProviders.Count);
+            foreach (Provider provider in modelProviders)
             {
-                var modelProviders = this.astroPicModel.Providers;
-                List<SelectProviderViewModel> providers = new(modelProviders.Count);
-                foreach (Provider provider in modelProviders)
+                if (provider.IsDownloadProvider)
                 {
-                    if (provider.IsDownloadProvider)
-                    {
-                        providers.Add(new SelectProviderViewModel(this.astroPicModel, provider));
-                    }
+                    providers.Add(new SelectProviderViewModel(this.astroPicModel, provider));
                 }
-
-                this.SelectProviders = [.. providers];
             }
 
-            this.MaxImages = this.astroPicModel.MaxImages;
-            this.MaxStorageMB = this.astroPicModel.MaxStorageMB;
-            this.MaxImageWidth = this.astroPicModel.MaxImageWidth <= 1920;
-            this.ShouldAutoCleanup = this.astroPicModel.ShouldAutoCleanup;
-            this.ShouldAutoStart = this.astroPicModel.ShouldAutoStart;
-            this.ShouldRotateWallpapers = this.astroPicModel.ShouldRotateWallpapers;
-            this.WallpaperRotationMinutes = this.astroPicModel.WallpaperRotationMinutes;
+            this.SelectProviders = [.. providers];
         }
 
-        this.isPopulating = false;
+        this.MaxImages = this.astroPicModel.MaxImages;
+        this.MaxStorageMB = this.astroPicModel.MaxStorageMB;
+        this.MaxImageWidth = this.astroPicModel.MaxImageWidth <= 1920;
+        this.ShouldAutoCleanup = this.astroPicModel.ShouldAutoCleanup;
+        this.ShouldAutoStart = this.astroPicModel.ShouldAutoStart;
+        this.ShouldRotateWallpapers = this.astroPicModel.ShouldRotateWallpapers;
+        this.WallpaperRotationMinutes = this.astroPicModel.WallpaperRotationMinutes;
     }
 
     partial void OnMaxImagesChanged(decimal? value)
@@ -118,20 +111,20 @@ public sealed partial class SettingsViewModel : ViewModel<SettingsView>, IRecipi
 
     partial void OnShouldAutoStartChanged(bool value)
     {
-        this.astroPicModel.ShouldAutoStart = value;
-        if (!this.isPopulating)
-        {
-            var entryAssembly = Assembly.GetEntryAssembly();
-            if (entryAssembly is not null)
-            {
-                var autoStartService = App.GetRequiredService<IAutoStartService>();
-                autoStartService.ClearAutoStart(App.Application, entryAssembly.Location);
-                if (value)
-                {
-                    autoStartService.SetAutoStart(App.Application, entryAssembly.Location);
-                }
-            }
-        }
+        //this.astroPicModel.ShouldAutoStart = value;
+        //if (!this.isPopulating)
+        //{
+        //    var entryAssembly = Assembly.GetEntryAssembly();
+        //    if (entryAssembly is not null)
+        //    {
+        //        var autoStartService = App.GetRequiredService<IAutoStartService>();
+        //        autoStartService.ClearAutoStart(App.Application, entryAssembly.Location);
+        //        if (value)
+        //        {
+        //            autoStartService.SetAutoStart(App.Application, entryAssembly.Location);
+        //        }
+        //    }
+        //}
     }
 
     partial void OnShouldRotateWallpapersChanged(bool value)

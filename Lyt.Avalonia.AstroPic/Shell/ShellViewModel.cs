@@ -214,7 +214,8 @@ public sealed partial class ShellViewModel
             this.MainToolbarIsVisible = !mainToolbarIsHidden;
             if (this.isFirstActivation)
             {
-                this.Profiler.MemorySnapshot(newViewModel.ViewBase!.GetType().Name + ":  Activated");
+                // Takes too long 
+                // this.Profiler.MemorySnapshot(newViewModel.ViewBase!.GetType().Name + ":  Activated");
             }
         }
 

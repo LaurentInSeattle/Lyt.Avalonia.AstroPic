@@ -1,6 +1,6 @@
-﻿namespace Lyt.Avalonia.AstroPic.Service.EarthView; 
+﻿namespace Lyt.Avalonia.AstroPic.Service.EarthView;
 
-internal class EarthViewPicture
+public class EarthViewPicture
 {
     [JsonPropertyName("attribution")]
     public string? Copyright { get; init; }

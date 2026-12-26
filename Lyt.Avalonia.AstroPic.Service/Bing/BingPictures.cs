@@ -1,6 +1,6 @@
 ﻿namespace Lyt.Avalonia.AstroPic.Service.Bing;
 
-internal class BingPictures
+public class BingPictures
 {
     [JsonPropertyName("images")]
     public required List<BingPicture> BingPictureList { get; init; }

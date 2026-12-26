@@ -159,15 +159,7 @@ public sealed partial class PictureViewModel :
 
         // Enforce property changed but.. I dont understand why dispatch is needed 
         this.View.ZoomController.Max();
-        Schedule.OnUiThread(
-            50, () => { this.View.ZoomController.Min(); }, DispatcherPriority.Background);
-
-        if (this.pictureMetadata is not null)
-        {
-            Schedule.OnUiThread(
-                250,
-                () => { this.Profiler.MemorySnapshot(this.pictureMetadata.Provider.ToString()); }, DispatcherPriority.ApplicationIdle);
-        }
+        Schedule.OnUiThread(50, this.View.ZoomController.Min, DispatcherPriority.Background);
     }
 
     internal void SetWallpaper()

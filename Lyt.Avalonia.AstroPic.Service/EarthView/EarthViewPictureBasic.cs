@@ -1,6 +1,6 @@
 ﻿namespace Lyt.Avalonia.AstroPic.Service.EarthView;
 
-internal class EarthViewPictureBasic
+public class EarthViewPictureBasic
 {
     [JsonPropertyName("slug")]
     public string? Slug { get; init; }

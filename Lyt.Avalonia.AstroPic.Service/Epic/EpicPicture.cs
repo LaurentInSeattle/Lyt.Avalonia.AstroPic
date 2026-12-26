@@ -1,6 +1,6 @@
 ﻿namespace Lyt.Avalonia.AstroPic.Service.Epic; 
 
-internal class EpicPicture
+public class EpicPicture
 {
     [JsonPropertyName("date")]
     public required string Date { get; init; }

@@ -29,7 +29,8 @@ internal class EpicService
         response.StatusCode.ThrowIfBad();
         if (!string.IsNullOrWhiteSpace(response.Content))
         {
-            var responseObject = JsonSerializer.Deserialize<List<EpicPicture>>(response.Content);
+            var jsonTypeInfo = AppJsonContext.Default.ListEpicPicture;
+            var responseObject = JsonSerializer.Deserialize<List<EpicPicture>>(response.Content, jsonTypeInfo);
             if (responseObject is List<EpicPicture> epicPictures)
             {
                 var list = new List<PictureMetadata>(epicPictures.Count);  

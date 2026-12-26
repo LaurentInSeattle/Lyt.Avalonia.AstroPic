@@ -8,6 +8,11 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ApplicationIcon>AstroPic.ico</ApplicationIcon>
     <Platforms>x64</Platforms>
+
+    <!-- Enable AOT and IL Trimming -->
+    <PublishAot>true</PublishAot>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>link</TrimMode>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="AstroPic.ico" />

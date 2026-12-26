@@ -1,6 +1,6 @@
 ﻿namespace Lyt.Avalonia.AstroPic.Service.OpenVerse;
 
-internal class OpenVersePicture
+public class OpenVersePicture
 {
     [JsonPropertyName("creator")]
     public string? Creator { get; init; }

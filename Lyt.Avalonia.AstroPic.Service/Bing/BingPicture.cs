@@ -1,6 +1,6 @@
 ﻿namespace Lyt.Avalonia.AstroPic.Service.Bing;
 
-internal class BingPicture
+public class BingPicture
 {
     [JsonPropertyName("copyright")]
     public string? Copyright { get; init; }

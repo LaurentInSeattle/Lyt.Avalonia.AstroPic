@@ -65,7 +65,8 @@ internal class OpenVerseService
         response.StatusCode.ThrowIfBad();
         if (!string.IsNullOrWhiteSpace(response.Content))
         {
-            var responseObject = JsonSerializer.Deserialize<OpenVerseResults>(response.Content);
+            var jsonTypeInfo = AppJsonContext.Default.OpenVerseResults; 
+            var responseObject = JsonSerializer.Deserialize<OpenVerseResults>(response.Content, jsonTypeInfo);
             if (responseObject is OpenVerseResults results)
             {
                 var list = new List<PictureMetadata>(20);
