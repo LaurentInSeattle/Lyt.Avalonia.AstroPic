@@ -4,6 +4,11 @@ using static FileManagerModel;
 
 public sealed partial class AstroPicModel : ModelBase
 {
+    private IWallpaperService? wallpaperService;
+
+    public void SetWallpaperService(IWallpaperService wallpaperService)
+        => this.wallpaperService = wallpaperService; 
+
     public void SetWallpaper(PictureMetadata pictureMetadata, byte[] imageBytes)
     {
         ImageProviderKey provider = pictureMetadata.Provider;
@@ -107,6 +112,11 @@ public sealed partial class AstroPicModel : ModelBase
             if (!Path.Exists(path))
             {
                 throw new Exception("Does not exists.");
+            }
+
+            if (this.wallpaperService is null )
+            {
+                throw new Exception("Not initialized.");
             }
 
             this.MruWallpapers.Add(path);

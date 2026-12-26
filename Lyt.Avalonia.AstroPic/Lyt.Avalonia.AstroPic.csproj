@@ -18,27 +18,31 @@
 		<NoWarn>IDE0079</NoWarn>
 	</PropertyGroup>
 
+	<PropertyGroup>
+		<NoWarn>AVLN3001</NoWarn>
+	</PropertyGroup>
+	
 	<ItemGroup>
 		<AvaloniaResource Include="Assets\**" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <EmbeddedResource Include="Languages\Lang_bg-BG.lang" />
-	  <EmbeddedResource Include="Languages\Lang_bn-BD.lang" />
-	  <EmbeddedResource Include="Languages\Lang_de-DE.lang" />
-	  <EmbeddedResource Include="Languages\Lang_el-GR.lang" />
-	  <EmbeddedResource Include="Languages\Lang_en-US.lang" />
-	  <EmbeddedResource Include="Languages\Lang_es-ES.lang" />
-	  <EmbeddedResource Include="Languages\Lang_fr-FR.lang" />
-	  <EmbeddedResource Include="Languages\Lang_hi-IN.lang" />
-	  <EmbeddedResource Include="Languages\Lang_hu-HU.lang" />
-	  <EmbeddedResource Include="Languages\Lang_hy-AM.lang" />
-	  <EmbeddedResource Include="Languages\Lang_it-IT.lang" />
-	  <EmbeddedResource Include="Languages\Lang_jp-JP.lang" />
-	  <EmbeddedResource Include="Languages\Lang_ko-KO.lang" />
-	  <EmbeddedResource Include="Languages\Lang_uk-UA.lang" />
-	  <EmbeddedResource Include="Languages\Lang_zh-CN.lang" />
-	  <EmbeddedResource Include="Languages\Lang_zh-TW.lang" />
+		<EmbeddedResource Include="Languages\Lang_bg-BG.lang" />
+		<EmbeddedResource Include="Languages\Lang_bn-BD.lang" />
+		<EmbeddedResource Include="Languages\Lang_de-DE.lang" />
+		<EmbeddedResource Include="Languages\Lang_el-GR.lang" />
+		<EmbeddedResource Include="Languages\Lang_en-US.lang" />
+		<EmbeddedResource Include="Languages\Lang_es-ES.lang" />
+		<EmbeddedResource Include="Languages\Lang_fr-FR.lang" />
+		<EmbeddedResource Include="Languages\Lang_hi-IN.lang" />
+		<EmbeddedResource Include="Languages\Lang_hu-HU.lang" />
+		<EmbeddedResource Include="Languages\Lang_hy-AM.lang" />
+		<EmbeddedResource Include="Languages\Lang_it-IT.lang" />
+		<EmbeddedResource Include="Languages\Lang_jp-JP.lang" />
+		<EmbeddedResource Include="Languages\Lang_ko-KO.lang" />
+		<EmbeddedResource Include="Languages\Lang_uk-UA.lang" />
+		<EmbeddedResource Include="Languages\Lang_zh-CN.lang" />
+		<EmbeddedResource Include="Languages\Lang_zh-TW.lang" />
 	</ItemGroup>
 
 	<ItemGroup>

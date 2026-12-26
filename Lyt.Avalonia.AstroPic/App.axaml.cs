@@ -86,6 +86,8 @@ public partial class App : ApplicationBase
                 _ = services.AddSingleton<GalleryToolbarViewModel>();
                 _ = services.AddSingleton<CollectionViewModel>();
                 _ = services.AddSingleton<CollectionToolbarViewModel>();
+                _ = services.AddSingleton<SettingsViewModel>();
+                _ = services.AddSingleton<SettingsToolbarViewModel>();
                 _ = services.AddSingleton<IntroViewModel>();
                 _ = services.AddSingleton<IntroToolbarViewModel>();
                 _ = services.AddSingleton<LanguageViewModel>();
@@ -104,7 +106,7 @@ public partial class App : ApplicationBase
                 _ = services.AddSingleton<IProfiler, Profiler>();
                 _ = services.AddSingleton<IToaster, Toaster>();
                 _ = services.AddSingleton<IRandomizer, Randomizer>();
-
+                //
                 // Logging Services, pick one 
 #if DEBUG
                 if (Debugger.IsAttached)
@@ -171,7 +173,10 @@ public partial class App : ApplicationBase
             {
                 logger.Debug("Composition Mode: " + compositionMode);
             }
-        } 
+        }
+
+        var model = App.GetRequiredService<AstroPicModel>();
+        model.SetWallpaperService(App.WallpaperService); 
 
         logger.Debug("OnStartupBegin complete");
     }

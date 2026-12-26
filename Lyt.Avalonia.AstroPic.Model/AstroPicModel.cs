@@ -33,14 +33,16 @@ public sealed partial class AstroPicModel : ModelBase
     private readonly FileManagerModel fileManager;
     private readonly AstroPicService astroPicService;
     private readonly TranslatorService translatorService;
-    private readonly IWallpaperService wallpaperService;
     private readonly ILocalizer localizer; 
     private readonly Lock lockObject = new();
     private readonly FileId modelFileId;
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
-    public AstroPicModel() : base(null)
+
+    // Used by System.Text.Json
+    [JsonConstructor]
+    internal AstroPicModel() : base(null)
     {
         this.modelFileId = new FileId(Area.User, Kind.Json, AstroPicModel.AstroPicModelFilename);
         // Do not inject the FileManagerModel instance: a parameter-less ctor is required for Deserialization 
@@ -55,14 +57,12 @@ public sealed partial class AstroPicModel : ModelBase
         FileManagerModel fileManager,
         AstroPicService astroPicService,
         TranslatorService translatorService, 
-        IWallpaperService wallpaperService,
         ILocalizer localizer,
         ILogger logger) : base(logger)
     {
         this.fileManager = fileManager;
         this.astroPicService = astroPicService;
         this.translatorService = translatorService;
-        this.wallpaperService = wallpaperService;
         this.localizer = localizer;
         this.modelFileId = new FileId(Area.User, Kind.Json, AstroPicModel.AstroPicModelFilename);
         this.ShouldAutoSave = true;
