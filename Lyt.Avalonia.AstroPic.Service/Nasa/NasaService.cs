@@ -2,35 +2,41 @@
 
 internal class NasaService
 {
-    public const string ApiKey = "DEMO_KEY";
-    public const string Endpoint = "https://api.nasa.gov";
-    public const string Request = "/planetary/apod";
-
+    // Define the model matching the new WordPress endpoint schema
+    public record ApodEntry(
+        [property: JsonPropertyName("date")] string Date,
+        [property: JsonPropertyName("title")] string Title,
+        [property: JsonPropertyName("media_type")] string MediaType,
+        [property: JsonPropertyName("explanation")] string Explanation,
+        [property: JsonPropertyName("url")] string ArticleUrl,
+        [property: JsonPropertyName("hdurl")] string? HdUrl,
+        [property: JsonPropertyName("copyright")] string? Copyright
+    );
+    
     public static async Task<List<PictureMetadata>> GetPictures()
     {
-        var client = new RestClient(NasaService.Endpoint);
-        var request = new RestRequest(NasaService.Request, Method.Get)
-        {
-            RequestFormat = DataFormat.Json
-        };
+        // NASA's WordPress endpoint expects a User-Agent header
+        using var client = new HttpClient();
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("AstroPicApp/2.0");
 
-        request.AddQueryParameter("api_key", NasaService.ApiKey);
-        RestResponse response = await client.ExecuteAsync(request);
-        response.StatusCode.ThrowIfBad();
-        if (!string.IsNullOrWhiteSpace(response.Content))
-        {
-            var responseObject = JsonSerializer.Deserialize<NasaPicture>(response.Content);
-            if (responseObject is NasaPicture nasaPicture)
-            {
-                var list = new List<PictureMetadata>() { new(nasaPicture) };
-                return list;
-            }
-
-            throw new Exception("Failed to deserialize nasa data");
-        }
-        else
+        // Fetch recent entries (returns a JSON array, newest at index 0)
+        // For a specific date, use: "https://nasa.gov"
+        const string endpoint = "https://science.nasa.gov/wp-json/wp/v2/apod-basic";
+        var entries = await client.GetFromJsonAsync<List<ApodEntry>>(endpoint);
+        ApodEntry? today = entries?.FirstOrDefault();
+        if (today is null)
         {
             throw new Exception("No Content (null or empty)");
         }
+
+        // Download the image using HdUrl (skip if MediaType is "video")
+        if (today.MediaType == "image" && !string.IsNullOrEmpty(today.HdUrl))
+        {
+            // byte[] imageBytes = await client.GetByteArrayAsync(today.HdUrl);
+            List<PictureMetadata> list = [new (today)];
+            return list;
+        }
+
+        throw new Exception("No Content (null or empty)");
     }
 }

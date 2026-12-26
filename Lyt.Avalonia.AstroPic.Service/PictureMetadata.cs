@@ -1,4 +1,7 @@
 ﻿using System.Globalization;
+using System.Text.RegularExpressions;
+
+using static Lyt.Avalonia.AstroPic.Service.Nasa.NasaService;
 
 namespace Lyt.Avalonia.AstroPic.Service;
 
@@ -57,15 +60,28 @@ public class PictureMetadata
         }
     }
 
-    internal PictureMetadata(NasaPicture nasaPicture)
+    internal PictureMetadata(ApodEntry apodEntry)
     {
+        // Helper to strip HTML tags and decode entities from text fields
+        static string CleanHtml(string? input)
+        {
+            if (string.IsNullOrWhiteSpace(input))
+            {
+                return string.Empty;
+            } 
+
+            string noTags = Regex.Replace(input, "<.*?>", " ");
+            string decoded = WebUtility.HtmlDecode(noTags);
+            return Regex.Replace(decoded, @"\s+", " ").Trim();
+        }
+
         this.Provider = ImageProviderKey.Nasa;
-        this.Date = DateTime.Parse(nasaPicture.Date);
-        this.MediaType = nasaPicture.MediaType == "image" ? MediaType.Image : MediaType.Video;
-        this.Url = nasaPicture.HdImageUrl;
-        this.Title = nasaPicture.Title;
-        this.Description = nasaPicture.Explanation;
-        this.Copyright = nasaPicture.Copyright;
+        this.Date = DateTime.Parse(apodEntry.Date);
+        this.MediaType = apodEntry.MediaType == "image" ? MediaType.Image : MediaType.Video;
+        this.Url = apodEntry.HdUrl;
+        this.Title = CleanHtml(apodEntry.Title);
+        this.Description = CleanHtml(apodEntry.Explanation);
+        this.Copyright = CleanHtml(apodEntry.Copyright);
     }
 
     internal PictureMetadata(OpenVersePicture openVersePicture)

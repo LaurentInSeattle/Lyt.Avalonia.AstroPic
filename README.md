@@ -22,7 +22,8 @@ Localization:
 
 # Last Improvements...
 
-- Upgraded to .Net 10
+- Upgraded to .Net 11
+- Windows 10 / 11  Intel 64 fully compiled AOT Build
 - Now showing translated image title and descriptions.
 - Image information overlay 
 - Localization for additional languages using this translation tool: 
@@ -37,15 +38,6 @@ Localization:
 - Autostart: Tired to struggle with account security and permissions  
 
 # Settings
+
 <p align="left"><img src="AstroPicSettingsScreenshot.png" height="500"/>
-
-# Build your own...
-
-- Clone this repo'
-- => Clone the "Lyt.Framework" repo' side by side
-- => Clone the "Lyt.Avalonia" repo' side by side
-- Open the solution in Visual Studio 2026 and build.
-
-Tested with Visual Studio 2026 and Avalonia 12.0.0
-Should likely work with Rider, but not tested.
 
