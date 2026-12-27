@@ -1,0 +1,104 @@
+Migrating from RestSharp to .NET's native HttpClient eliminates third-party dependencies, simplifies serialization with System.Text.Json, and prevents socket exhaustion when paired with IHttpClientFactory.
+
+1. Client Instantiation & Lifecycle
+
+Never instantiate new HttpClient() inside a using block per request, as this causes socket exhaustion. Instead, register it via dependency injection using IHttpClientFactory (see the Microsoft Learn HttpClient Guidelines for lifecycle rules).
+RestSharp:
+csharp
+var client = new RestClient("https://example.com");
+Use code with caution.
+HttpClient (via Dependency Injection):
+csharp
+// In Program.cs / Startup.cs
+builder.Services.AddHttpClient<MyApiClient>(client =>
+{
+    client.BaseAddress = new Uri("https://example.com");
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
+});
+Use code with caution.
+
+2. Core Pattern Mapping
+
+Native HttpClient combined with System.Net.Http.Json replaces most of RestSharp's built-in helpers:
+
+Feature	RestSharp	Native HttpClient
+GET & Deserialize	client.GetAsync<T>(request)	client.GetFromJsonAsync<T>(url)
+POST JSON	request.AddJsonBody(obj)	client.PostAsJsonAsync(url, obj)
+Query Parameters	request.AddQueryParameter("k", "v")	QueryHelpers.AddQueryString(url, params)
+Headers (Per-Request)	request.AddHeader("k", "v")	httpRequestMessage.Headers.Add("k", "v")
+Form URL-Encoded	request.AddParameter("k", "v")	new FormUrlEncodedContent(dict)
+File Upload	request.AddFile("name", path)	MultipartFormDataContent + StreamContent
+
+
+3. Code Migration Examples
+
+
+GET Request with Query Parameters & Headers
+
+Unlike RestSharp, where you attach headers directly to a RestRequest, per-request headers in HttpClient require creating an HttpRequestMessage. (Never mutate client.DefaultRequestHeaders per request on a shared client).
+RestSharp:
+csharp
+var request = new RestRequest("users")
+    .AddQueryParameter("active", "true")
+    .AddHeader("Authorization", "Bearer token123");
+
+var users = await client.GetAsync<List<User>>(request);
+Use code with caution.
+HttpClient:
+csharp
+using Microsoft.AspNetCore.WebUtilities;
+using System.Net.Http.Headers;
+using System.Net.Http.Json;
+
+var queryParams = new Dictionary<string, string?> { ["active"] = "true" };
+var url = QueryHelpers.AddQueryString("users", queryParams);
+
+using var request = new HttpRequestMessage(HttpMethod.Get, url);
+request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", "token123");
+
+using var response = await _httpClient.SendAsync(request);
+response.EnsureSuccessStatusCode(); // Throws HttpRequestException on 4xx/5xx
+
+var users = await response.Content.ReadFromJsonAsync<List<User>>();
+Use code with caution.
+
+POST Request with JSON Body
+
+RestSharp:
+csharp
+var request = new RestRequest("users", Method.Post)
+    .AddJsonBody(newUser);
+
+var createdUser = await client.PostAsync<User>(request);
+Use code with caution.
+HttpClient:
+csharp
+using var response = await _httpClient.PostAsJsonAsync("users", newUser);
+response.EnsureSuccessStatusCode();
+
+var createdUser = await response.Content.ReadFromJsonAsync<User>();
+Use code with caution.
+
+Multipart File Upload
+
+One user on Microsoft Q&A demonstrated migrating file uploads by wrapping a FileStream in StreamContent inside MultipartFormDataContent:
+csharp
+await using var fileStream = File.OpenRead(filePath);
+using var content = new MultipartFormDataContent
+{
+    { new StreamContent(fileStream), "fileFieldName", Path.GetFileName(filePath) }
+};
+
+using var response = await _httpClient.PostAsync("upload", content);
+response.EnsureSuccessStatusCode();
+Use code with caution.
+
+4. Key Caveats & Next Steps
+
+• Error handling differences. RestSharp's ExecuteAsync swallows HTTP error status codes by default unless ThrowOnAnyError is set. HttpClient.SendAsync also does not throw on 4xx or 5xx responses—you must call response.EnsureSuccessStatusCode() or inspect response.IsSuccessStatusCode.
+• Authentication. Instead of RestSharp's IAuthenticator, implement a custom DelegatingHandler and attach it via .AddHttpMessageHandler<YourAuthHandler>() in your DI setup to automatically inject or refresh tokens.
+• Incremental rollout. For a step-by-step walkthrough with benchmarks and interface wrappers, see this guide on Modernizing .NET: Migrating WebClient and RestSharp to HttpClientFactory.
+If you'd like tailored code examples, let me know:
+• Your .NET version (e.g., .NET 8, .NET Framework 4.8)
+• Whether you use Dependency Injection
+• Any specific RestSharp features you rely on (such as custom authenticators, cookies, or XML serialization)

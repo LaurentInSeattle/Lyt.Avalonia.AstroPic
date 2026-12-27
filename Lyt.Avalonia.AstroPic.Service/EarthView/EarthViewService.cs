@@ -51,7 +51,9 @@ internal class EarthViewService
         {
             string url = string.Concat(RootUrl, slug, ".json");
             string jsonMetadata = await client.GetStringAsync(url);
-            EarthViewPicture earthViewPicture = SerializationUtilities.Deserialize<EarthViewPicture>(jsonMetadata);
+            var jsonTypeInfo = AppJsonContext.Default.EarthViewPicture; 
+            EarthViewPicture earthViewPicture = 
+                SerializationUtilities.Deserialize<EarthViewPicture>(jsonMetadata, jsonTypeInfo);
             var pictureMetadata = new PictureMetadata(earthViewPicture);
             list.Add(pictureMetadata);
         }

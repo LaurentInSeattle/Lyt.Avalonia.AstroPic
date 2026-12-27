@@ -18,7 +18,6 @@ global using System.Threading.Tasks;
 
 global using RestSharp;
 
-
 global using Lyt.Framework.Interfaces.Messaging;
 global using Lyt.Framework.Interfaces.Logging;
 global using Lyt.Framework.Interfaces.Randomizing;

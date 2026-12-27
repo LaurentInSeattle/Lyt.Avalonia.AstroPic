@@ -1,6 +1,8 @@
 ﻿
 namespace Lyt.Avalonia.AstroPic.Service;
 
+using System.Text.Json.Serialization.Metadata;
+
 public static class SerializationUtilities
 {
     public const string ResourcesExtension = ".json";
@@ -10,31 +12,9 @@ public static class SerializationUtilities
     private static readonly Assembly serviceAssembly;
     private static string[]? serviceResourceNames;
 
-    private static readonly JsonSerializerOptions jsonSerializerOptions;
-
     static SerializationUtilities()
     {
         serviceAssembly = Assembly.GetExecutingAssembly();
-
-        jsonSerializerOptions =
-            new JsonSerializerOptions
-            {
-                // 'Classic' properties 
-                //
-                AllowTrailingCommas = true,
-                WriteIndented = true,
-                ReadCommentHandling = JsonCommentHandling.Skip,
-                IgnoreReadOnlyFields = true,
-                IgnoreReadOnlyProperties = true,
-
-                // .Net 9 properties 
-                //
-                AllowOutOfOrderMetadataProperties = true,
-                IndentSize = 4,
-                RespectRequiredConstructorParameters = true,
-                RespectNullableAnnotations = true,
-            };
-        jsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     }
 
     public static string? GetFullResourceName(string name)
@@ -87,17 +67,17 @@ public static class SerializationUtilities
         throw new Exception("Failed to load resource: " + name);
     }
 
-    public static string Serialize<T>(T binaryObject) where T : class
+    public static string Serialize<T>(T deserialized, JsonTypeInfo<T> jsonTypeInfo) where T : class
     {
         try
         {
-            string serialized = JsonSerializer.Serialize(binaryObject, jsonSerializerOptions);
+            string serialized = JsonSerializer.Serialize(deserialized, jsonTypeInfo);
             if (!string.IsNullOrWhiteSpace(serialized))
             {
                 return serialized;
             }
 
-            throw new Exception("Serialized as null or empty string.");
+            throw new Exception();
         }
         catch (Exception ex)
         {
@@ -106,14 +86,14 @@ public static class SerializationUtilities
         }
     }
 
-    public static T Deserialize<T>(string serialized) where T : class
+    public static T Deserialize<T>(string serialized, JsonTypeInfo<T> jsonTypeInfo) where T : class
     {
         try
         {
-            object? deserialized = JsonSerializer.Deserialize<T>(serialized, jsonSerializerOptions);
-            if (deserialized is T binaryObject)
+            object? deserialized = JsonSerializer.Deserialize(serialized, jsonTypeInfo);
+            if (deserialized is T deserializedOfT)
             {
-                return binaryObject;
+                return deserializedOfT;
             }
 
             throw new Exception();
@@ -134,7 +114,8 @@ public static class SerializationUtilities
             string resourceFileName = name + ResourcesExtension;
             string serialized =
                 SerializationUtilities.LoadEmbeddedTextResource(resourceFileName, out string? resourceFullName);
-            var earthViewPhotoLibrary = SerializationUtilities.Deserialize<List<EarthViewPictureBasic>>(serialized);
+            var jsonTypeInfo = AppJsonContext.Default.ListEarthViewPictureBasic;
+            var earthViewPhotoLibrary = SerializationUtilities.Deserialize<List<EarthViewPictureBasic>>(serialized, jsonTypeInfo);
             return earthViewPhotoLibrary;
         }
         catch (Exception ex)

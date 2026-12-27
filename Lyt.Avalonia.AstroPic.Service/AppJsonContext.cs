@@ -16,6 +16,7 @@
 
 [JsonSerializable(typeof(EarthViewPicture))]
 [JsonSerializable(typeof(EarthViewPictureBasic))]
+[JsonSerializable(typeof(List<EarthViewPictureBasic>))]
 
 [JsonSerializable(typeof(EpicPicture))]
 [JsonSerializable(typeof(List<EpicPicture>))]
