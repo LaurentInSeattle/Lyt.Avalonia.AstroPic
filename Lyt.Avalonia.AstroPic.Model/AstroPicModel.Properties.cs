@@ -123,6 +123,9 @@ public sealed partial class AstroPicModel : ModelBase
             }
         }
 
+        // Do not submit too many request to fast to avoid beeing blocked 
+        await Task.Delay(200); 
+
         if (!string.IsNullOrWhiteSpace(pictureMetadata.Description))
         {
             (bool success, string translatedDescription) =
